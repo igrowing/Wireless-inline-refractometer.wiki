@@ -1,6 +1,27 @@
 Welcome to the Wireless-inline-refractometer wiki!
 
 # How to prepare and control the virtual environment
+## Configure the Raspberry Pi
+Assuming here that you have installed the latest Raspbian, updated and upgrade the software packages.
+
+`sudo nano /boot/firmware/config.txt`
+
+Add this block:
+```
+# Enable the I2C interface
+dtparam=i2c_arm=on
+
+# Mandatory for Pi Zero stability:  Fix the VPU frequency to prevent I2C baudrate drift during CPU spikes
+core_freq=250
+
+# Enable 1-wire protocol
+dtoverlay=w1-gpio
+```
+
+Click `Ctrl-O`, `Enter`, `Ctrl-X`
+
+`sudo reboot now`
+
 ## Install dependencies
 ```
 sudo apt update
