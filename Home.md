@@ -5,7 +5,6 @@ Welcome to the Wireless-inline-refractometer wiki!
 ```
 sudo apt update
 sudo apt install python3-picamera2 python3-opencv python3-flask python3-venv python3-full
-
 ```
 ## Create virtual environment
 ```
@@ -37,6 +36,7 @@ deactivate
 Description=Wireless Refractometer Digitizer
 After=network.target
 
+[Service]
 ExecStart=/home/pi/vision-env/bin/python3 /home/pi/cserver.py
 WorkingDirectory=/home/pi/
 User=pi
