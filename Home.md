@@ -20,12 +20,24 @@ dtoverlay=w1-gpio
 
 Click `Ctrl-O`, `Enter`, `Ctrl-X`
 
+Enable driver load for i2c and 1-wire:
+
+`sudo nano /etc/modules`
+
+Add this block:
+```
+i2c-dev
+w1-therm
+```
+
+Click `Ctrl-O`, `Enter`, `Ctrl-X`
+
 `sudo reboot now`
 
 ## Install dependencies
 ```
 sudo apt update
-sudo apt install python3-picamera2 python3-opencv python3-flask python3-venv python3-full
+sudo apt install python3-picamera2 python3-opencv python3-flask python3-venv python3-full i2c-tools
 ```
 ## Create virtual environment
 ```
@@ -165,3 +177,6 @@ Now from Windows:
 `ssh pi@192.168.<your.raspi>`
 
 If it logs in without password → success.
+
+## How to edit the code on PC and manage the repo on Raspi
+
